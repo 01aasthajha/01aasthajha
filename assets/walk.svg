@@ -1,5 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Animated walk past Project One, Project Two, and Project Three with changing drawing styles and weather.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 368" width="1200" height="368" role="img" aria-label="Aastha Jha - CSE Student - Cloud Computing - DevOps. Animated walk past AWS, DevOps, and Azure with changing drawing styles and weather.">
   <defs>
+    <!-- Outer rounded banner clip -->
+    <clipPath id="bannerClip"><rect x="0" y="0" width="1200" height="368" rx="12"/></clipPath>
+
+    <!-- Header night sky gradient & soft glow (matches demo) -->
+    <linearGradient id="headerSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="70%" stop-color="#101827"/>
+      <stop offset="100%" stop-color="#152033"/>
+    </linearGradient>
+    <radialGradient id="headerGlow" cx="50%" cy="62%" r="36%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+
     <!-- 3 vertical style zones -->
     <clipPath id="zone1"><rect x="0" y="0" width="400" height="260"/></clipPath>
     <clipPath id="zone2"><rect x="400" y="0" width="400" height="260"/></clipPath>
@@ -38,10 +55,19 @@
   </defs>
 
   <style>
+    .hero-title {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .hero-mono {
+      font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, Consolas, monospace;
+    }
     .sign-text {
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       font-weight: 700;
-      font-size: 18px;
+      font-size: 20px;
+      letter-spacing: 1.4px;
       text-anchor: middle;
     }
     .bp-label {
@@ -162,7 +188,35 @@
     }
   </style>
 
-  <!-- ==================== ZONE 1: SUNNY + FLAT VECTOR ==================== -->
+  <g clip-path="url(#bannerClip)">
+    <!-- ==================== TOP HEADER: NAME & ROLE ==================== -->
+    <rect x="0" y="0" width="1200" height="108" fill="url(#headerSky)"/>
+    <rect x="0" y="0" width="1200" height="108" fill="url(#headerGlow)"/>
+
+    <!-- Subtle twinkling stars around header -->
+    <circle class="twinkle" cx="122" cy="28" r="1.3" fill="#e2e8f0" opacity="0.65"/>
+    <circle class="twinkle" cx="214" cy="64" r="1.5" fill="#bae6fd" opacity="0.55" style="animation-delay:0.6s;"/>
+    <circle class="twinkle" cx="298" cy="34" r="1.2" fill="#fde68a" opacity="0.7" style="animation-delay:1.1s;"/>
+    <circle class="twinkle" cx="352" cy="78" r="1.1" fill="#e2e8f0" opacity="0.5" style="animation-delay:1.7s;"/>
+    <circle class="twinkle" cx="854" cy="32" r="1.4" fill="#bae6fd" opacity="0.65" style="animation-delay:0.4s;"/>
+    <circle class="twinkle" cx="928" cy="72" r="1.2" fill="#e2e8f0" opacity="0.6" style="animation-delay:1.3s;"/>
+    <circle class="twinkle" cx="1018" cy="26" r="1.5" fill="#fde68a" opacity="0.72" style="animation-delay:0.9s;"/>
+    <circle class="twinkle" cx="1104" cy="62" r="1.3" fill="#e2e8f0" opacity="0.55" style="animation-delay:1.9s;"/>
+
+    <!-- Hero title & role card (matching demo) -->
+    <g text-anchor="middle">
+      <rect x="372" y="16" width="456" height="78" rx="14" fill="#0d1117" opacity="0.45" filter="url(#softBlur)"/>
+      <rect x="372" y="16" width="456" height="78" rx="14" fill="#0d1117" fill-opacity="0.38" stroke="#334155" stroke-opacity="0.38" stroke-width="1"/>
+      <text x="600" y="56" fill="#f8fafc" font-size="40" class="hero-title">Aastha Jha</text>
+      <text x="600" y="80" fill="#7dd3fc" font-size="13.5" class="hero-mono" letter-spacing="1.4">CSE Student • Cloud Computing • DevOps</text>
+    </g>
+
+    <!-- Subtle divider between header and animated street -->
+    <line x1="0" y1="108" x2="1200" y2="108" stroke="#334155" stroke-width="1" opacity="0.55"/>
+
+    <!-- ==================== WALKING STREET SCENE ==================== -->
+    <g transform="translate(0, 108)">
+    <!-- ==================== ZONE 1: SUNNY + FLAT VECTOR ==================== -->
   <g clip-path="url(#zone1)">
     <rect x="0" y="0" width="400" height="260" fill="url(#sunnySky)"/>
 
@@ -207,7 +261,7 @@
       <rect x="92" y="66" width="216" height="148" rx="3" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
       <rect x="86" y="56" width="228" height="13" rx="3" fill="#ea580c"/>
       <rect x="114" y="82" width="172" height="32" rx="4" fill="#1e293b"/>
-      <text x="200" y="104" class="sign-text" fill="#fef08a">Project One</text>
+      <text x="200" y="105" class="sign-text" fill="#fef08a">AWS</text>
       <rect x="114" y="124" width="36" height="22" rx="2" fill="#bae6fd" stroke="#f59e0b" stroke-width="2"/>
       <rect x="182" y="124" width="36" height="22" rx="2" fill="#bae6fd" stroke="#f59e0b" stroke-width="2"/>
       <rect x="250" y="124" width="36" height="22" rx="2" fill="#bae6fd" stroke="#f59e0b" stroke-width="2"/>
@@ -348,7 +402,7 @@
       <rect x="480" y="44" width="240" height="12" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.2"/>
       <!-- Signboard -->
       <rect x="514" y="70" width="174" height="32" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.2"/>
-      <text x="601" y="92" class="sign-text" fill="#0f172a">Project Two</text>
+      <text x="601" y="93" class="sign-text" fill="#0f172a">DevOps</text>
       <!-- Upper + lower windows -->
       <rect x="518" y="114" width="38" height="22" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.9"/>
       <rect x="584" y="114" width="38" height="22" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.9"/>
@@ -564,7 +618,7 @@
       <rect x="894" y="70" width="212" height="144" fill="#0d2647" fill-opacity="0.72" stroke="#38bdf8" stroke-width="2"/>
       <!-- Signboard frame -->
       <rect x="914" y="86" width="172" height="32" fill="#081b33" stroke="#7dd3fc" stroke-width="1.8"/>
-      <text x="1000" y="108" class="sign-text" fill="#e0f2fe" style="letter-spacing:1.1px;">Project Three</text>
+      <text x="1000" y="109" class="sign-text" fill="#e0f2fe">Azure</text>
       <!-- Wireframe windows -->
       <rect x="918" y="130" width="36" height="26" fill="#082f49" fill-opacity="0.55" stroke="#7dd3fc" stroke-width="1.5"/>
       <rect x="982" y="130" width="36" height="26" fill="#082f49" fill-opacity="0.55" stroke="#7dd3fc" stroke-width="1.5"/>
@@ -724,7 +778,9 @@
     <circle cx="1073" cy="-10" r="1.7" fill="#e2e8f0" opacity="0.67" class="snow" style="animation-duration:4.66s;animation-delay:-3.33s;"/>
   </g>
 
-  <!-- Subtle vertical seam dividers marking each style shift -->
-  <line x1="400" y1="0" x2="400" y2="260" stroke="#0f172a" stroke-width="1.2" opacity="0.28"/>
-  <line x1="800" y1="0" x2="800" y2="260" stroke="#38bdf8" stroke-width="1.2" opacity="0.45"/>
+    <!-- Subtle vertical seam dividers marking each style shift -->
+    <line x1="400" y1="0" x2="400" y2="260" stroke="#0f172a" stroke-width="1.2" opacity="0.28"/>
+    <line x1="800" y1="0" x2="800" y2="260" stroke="#38bdf8" stroke-width="1.2" opacity="0.45"/>
+    </g>
+  </g>
 </svg>
