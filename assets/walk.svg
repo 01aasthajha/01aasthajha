@@ -1,0 +1,730 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Animated walk past Project One, Project Two, and Project Three with changing drawing styles and weather.">
+  <defs>
+    <!-- 3 vertical style zones -->
+    <clipPath id="zone1"><rect x="0" y="0" width="400" height="260"/></clipPath>
+    <clipPath id="zone2"><rect x="400" y="0" width="400" height="260"/></clipPath>
+    <clipPath id="zone3"><rect x="800" y="0" width="400" height="260"/></clipPath>
+
+    <!-- Zone 1: Sunny sky gradient -->
+    <linearGradient id="sunnySky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="62%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+
+    <!-- Zone 2: Hand-drawn ink wobble filter -->
+    <filter id="sketch" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Zone 2: Diagonal cross-hatch shading pattern -->
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#94a3b8" stroke-width="0.9" opacity="0.34"/>
+    </pattern>
+
+    <!-- Zone 3: Fine + major blueprint grid -->
+    <pattern id="bpGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 12 0 V 60 M 24 0 V 60 M 36 0 V 60 M 48 0 V 60 M 0 12 H 60 M 0 24 H 60 M 0 36 H 60 M 0 48 H 60"
+            fill="none" stroke="#38bdf8" stroke-width="0.4" opacity="0.16"/>
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#38bdf8" stroke-width="0.85" opacity="0.30"/>
+    </pattern>
+
+    <!-- Zone 3: Soft streetlamp light cone -->
+    <linearGradient id="lampGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .sign-text {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      text-anchor: middle;
+    }
+    .bp-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 8.5px;
+      fill: #7dd3fc;
+      opacity: 0.75;
+    }
+
+    /* Whole duo walks seamlessly across the 1200px street */
+    .walker { animation: walkAcross 16s linear infinite; }
+    @keyframes walkAcross {
+      from { transform: translateX(-110px); }
+      to   { transform: translateX(1310px); }
+    }
+
+    /* Person walk cycle (pivots sit at local 0,0 via parent translate groups) */
+    .person-bob { animation: bob 0.4s ease-in-out infinite alternate; }
+    .leg-a { animation: swingA 0.8s ease-in-out infinite; }
+    .leg-b { animation: swingB 0.8s ease-in-out infinite; }
+    .arm-a { animation: swingB 0.8s ease-in-out infinite; }
+    .arm-b { animation: swingA 0.8s ease-in-out infinite; }
+    .scarf-wave { animation: scarf 0.8s ease-in-out infinite alternate; }
+
+    /* Cat walk cycle */
+    .cat-bob   { animation: catBob 0.25s ease-in-out infinite alternate; }
+    .cat-tail  { animation: tailWag 1.15s ease-in-out infinite alternate; }
+    .cat-leg-a { animation: catSwingA 0.5s ease-in-out infinite; }
+    .cat-leg-b { animation: catSwingB 0.5s ease-in-out infinite; }
+
+    @keyframes bob       { from { transform: translateY(0); } to { transform: translateY(-2.8px); } }
+    @keyframes catBob    { from { transform: translateY(0); } to { transform: translateY(-1.8px); } }
+    @keyframes swingA    { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+    @keyframes swingB    { 0%, 100% { transform: rotate(22deg); } 50% { transform: rotate(-22deg); } }
+    @keyframes catSwingA { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(16deg); } }
+    @keyframes catSwingB { 0%, 100% { transform: rotate(16deg); } 50% { transform: rotate(-16deg); } }
+    @keyframes tailWag   { from { transform: rotate(-9deg); } to { transform: rotate(13deg); } }
+    @keyframes scarf     { from { transform: translateY(0); } to { transform: translateY(-1.5px); } }
+
+    /* Ambient and weather animations */
+    .sun-rays { animation: spin 26s linear infinite; }
+    .cloud-a  { animation: driftA 28s linear infinite; }
+    .cloud-b  { animation: driftB 36s linear infinite; }
+    .rain     { animation: fallRain linear infinite; }
+    .snow     { animation: fallSnow linear infinite; }
+    .ripple-a { animation: ripple 1.8s ease-out infinite; }
+    .ripple-b { animation: ripple 1.8s ease-out 0.9s infinite; }
+    .twinkle  { animation: twinkle 2.6s ease-in-out infinite alternate; }
+
+    @keyframes spin     { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes driftA   { from { transform: translateX(-90px); } to { transform: translateX(460px); } }
+    @keyframes driftB   { from { transform: translateX(-160px); } to { transform: translateX(440px); } }
+    @keyframes fallRain { from { transform: translate(0, 0); } to { transform: translate(-52px, 275px); } }
+    @keyframes fallSnow {
+      0%   { transform: translate(0, 0); }
+      50%  { transform: translate(-18px, 130px); }
+      100% { transform: translate(12px, 265px); }
+    }
+    @keyframes ripple {
+      0%   { transform: scale(0.25); opacity: 0.75; }
+      100% { transform: scale(1.15); opacity: 0; }
+    }
+    @keyframes twinkle {
+      from { opacity: 0.35; }
+      to   { opacity: 1; }
+    }
+
+    /* ===== STYLE 1: SUNNY FLAT VECTOR ===== */
+    .style-flat .s-shadow     { fill: #0f172a; opacity: 0.14; }
+    .style-flat .s-shirt      { fill: #f97316; }
+    .style-flat .s-sleeve     { stroke: #ea580c; }
+    .style-flat .s-pack       { fill: #0f766e; }
+    .style-flat .s-scarf      { stroke: #facc15; }
+    .style-flat .s-scarf-fill { fill: #facc15; }
+    .style-flat .s-pants      { stroke: #1e3a8a; }
+    .style-flat .s-shoe       { fill: #1e293b; }
+    .style-flat .s-skin       { fill: #f5c6a5; }
+    .style-flat .s-hair       { fill: #1e293b; }
+    .style-flat .s-cat        { fill: #334155; }
+    .style-flat .s-cat-line   { stroke: #334155; }
+    .style-flat .s-eye        { fill: #0f172a; }
+    .style-flat .s-nose       { fill: #fb7185; }
+
+    /* ===== STYLE 2: RAINY INK SKETCH ===== */
+    .style-sketch .s-shadow     { fill: #0f172a; opacity: 0.18; }
+    .style-sketch .s-shirt      { fill: #f8fafc; stroke: #0f172a; stroke-width: 2.2; }
+    .style-sketch .s-sleeve     { stroke: #0f172a; }
+    .style-sketch .s-pack       { fill: #cbd5e1; stroke: #0f172a; stroke-width: 2; }
+    .style-sketch .s-scarf      { stroke: #0f172a; }
+    .style-sketch .s-scarf-fill { fill: #e2e8f0; stroke: #0f172a; stroke-width: 1.8; }
+    .style-sketch .s-pants      { stroke: #0f172a; }
+    .style-sketch .s-shoe       { fill: #0f172a; }
+    .style-sketch .s-skin       { fill: #f8fafc; stroke: #0f172a; stroke-width: 2; }
+    .style-sketch .s-hair       { fill: #0f172a; }
+    .style-sketch .s-cat        { fill: #f8fafc; stroke: #0f172a; stroke-width: 2; }
+    .style-sketch .s-cat-line   { stroke: #0f172a; }
+    .style-sketch .s-eye        { fill: #0f172a; }
+    .style-sketch .s-nose       { fill: #0f172a; }
+
+    /* ===== STYLE 3: SNOWY NIGHT BLUEPRINT ===== */
+    .style-bp .s-shadow     { fill: #38bdf8; opacity: 0.16; }
+    .style-bp .s-shirt      { fill: #0b1e38; stroke: #7dd3fc; stroke-width: 2; }
+    .style-bp .s-sleeve     { stroke: #38bdf8; }
+    .style-bp .s-pack       { fill: #0b1e38; stroke: #38bdf8; stroke-width: 1.6; stroke-dasharray: 3 2; }
+    .style-bp .s-scarf      { stroke: #e0f2fe; }
+    .style-bp .s-scarf-fill { fill: #082f49; stroke: #7dd3fc; stroke-width: 1.5; }
+    .style-bp .s-pants      { stroke: #7dd3fc; }
+    .style-bp .s-shoe       { fill: none; stroke: #e0f2fe; stroke-width: 1.6; }
+    .style-bp .s-skin       { fill: #081b33; stroke: #7dd3fc; stroke-width: 1.8; }
+    .style-bp .s-hair       { fill: none; stroke: #e0f2fe; stroke-width: 1.5; }
+    .style-bp .s-cat        { fill: #081b33; stroke: #bae6fd; stroke-width: 1.8; }
+    .style-bp .s-cat-line   { stroke: #bae6fd; }
+    .style-bp .s-eye        { fill: #fde047; }
+    .style-bp .s-nose       { fill: #7dd3fc; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <!-- ==================== ZONE 1: SUNNY + FLAT VECTOR ==================== -->
+  <g clip-path="url(#zone1)">
+    <rect x="0" y="0" width="400" height="260" fill="url(#sunnySky)"/>
+
+    <!-- Rotating sun & halo -->
+    <circle cx="342" cy="48" r="32" fill="#fde68a" opacity="0.35"/>
+    <g transform="translate(342, 48)">
+      <g class="sun-rays" stroke="#fbbf24" stroke-width="3" stroke-linecap="round">
+        <line x1="0" y1="-28" x2="0" y2="-38"/><line x1="0" y1="28" x2="0" y2="38"/>
+        <line x1="-28" y1="0" x2="-38" y2="0"/><line x1="28" y1="0" x2="38" y2="0"/>
+        <line x1="-20" y1="-20" x2="-27" y2="-27"/><line x1="20" y1="20" x2="27" y2="27"/>
+        <line x1="20" y1="-20" x2="27" y2="-27"/><line x1="-20" y1="20" x2="-27" y2="27"/>
+      </g>
+    </g>
+    <circle cx="342" cy="48" r="20" fill="#fde047"/>
+
+    <!-- Drifting fluffy clouds -->
+    <g class="cloud-a" fill="#ffffff" opacity="0.92">
+      <ellipse cx="42" cy="54" rx="26" ry="11"/>
+      <ellipse cx="62" cy="46" rx="20" ry="13"/>
+      <ellipse cx="82" cy="55" rx="18" ry="9"/>
+    </g>
+    <g class="cloud-b" fill="#ffffff" opacity="0.72">
+      <ellipse cx="140" cy="34" rx="20" ry="8"/>
+      <ellipse cx="158" cy="29" rx="16" ry="10"/>
+    </g>
+
+    <!-- Distant tree & bush -->
+    <rect x="42" y="164" width="10" height="50" fill="#78350f"/>
+    <circle cx="47" cy="146" r="28" fill="#22c55e"/>
+    <circle cx="32" cy="156" r="18" fill="#16a34a"/>
+    <circle cx="62" cy="158" r="15" fill="#4ade80"/>
+    <ellipse cx="344" cy="206" rx="22" ry="12" fill="#16a34a"/>
+    <ellipse cx="360" cy="209" rx="15" ry="9" fill="#22c55e"/>
+
+    <!-- Streetlamp -->
+    <rect x="336" y="122" width="4" height="92" fill="#334155"/>
+    <path d="M338,122 L326,118" stroke="#334155" stroke-width="3"/>
+    <circle cx="324" cy="121" r="5" fill="#fef08a" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Building 1: Cafe / Studio -->
+    <g>
+      <rect x="92" y="66" width="216" height="148" rx="3" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+      <rect x="86" y="56" width="228" height="13" rx="3" fill="#ea580c"/>
+      <rect x="114" y="82" width="172" height="32" rx="4" fill="#1e293b"/>
+      <text x="200" y="104" class="sign-text" fill="#fef08a">Project One</text>
+      <rect x="114" y="124" width="36" height="22" rx="2" fill="#bae6fd" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="182" y="124" width="36" height="22" rx="2" fill="#bae6fd" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="250" y="124" width="36" height="22" rx="2" fill="#bae6fd" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="104" y="152" width="192" height="13" rx="2" fill="#dc2626"/>
+      <rect x="120" y="152" width="16" height="13" fill="#fff7ed"/>
+      <rect x="152" y="152" width="16" height="13" fill="#fff7ed"/>
+      <rect x="184" y="152" width="16" height="13" fill="#fff7ed"/>
+      <rect x="216" y="152" width="16" height="13" fill="#fff7ed"/>
+      <rect x="248" y="152" width="16" height="13" fill="#fff7ed"/>
+      <rect x="280" y="152" width="16" height="13" fill="#fff7ed"/>
+      <!-- Storefront door & display windows -->
+      <rect x="116" y="172" width="48" height="32" rx="2" fill="#bae6fd" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="180" y="168" width="40" height="46" rx="2" fill="#9a3412"/>
+      <circle cx="212" cy="193" r="2.2" fill="#facc15"/>
+      <rect x="236" y="172" width="48" height="32" rx="2" fill="#bae6fd" stroke="#f59e0b" stroke-width="2"/>
+    </g>
+
+    <!-- Sidewalk, curb & road -->
+    <rect x="0" y="214" width="400" height="12" fill="#e5e7eb"/>
+    <line x1="40" y1="214" x2="35" y2="226" stroke="#9ca3af" stroke-width="1" opacity="0.5"/>
+    <line x1="80" y1="214" x2="75" y2="226" stroke="#9ca3af" stroke-width="1" opacity="0.5"/>
+    <line x1="120" y1="214" x2="115" y2="226" stroke="#9ca3af" stroke-width="1" opacity="0.5"/>
+    <line x1="160" y1="214" x2="155" y2="226" stroke="#9ca3af" stroke-width="1" opacity="0.5"/>
+    <line x1="200" y1="214" x2="195" y2="226" stroke="#9ca3af" stroke-width="1" opacity="0.5"/>
+    <line x1="240" y1="214" x2="235" y2="226" stroke="#9ca3af" stroke-width="1" opacity="0.5"/>
+    <line x1="280" y1="214" x2="275" y2="226" stroke="#9ca3af" stroke-width="1" opacity="0.5"/>
+    <line x1="320" y1="214" x2="315" y2="226" stroke="#9ca3af" stroke-width="1" opacity="0.5"/>
+    <line x1="360" y1="214" x2="355" y2="226" stroke="#9ca3af" stroke-width="1" opacity="0.5"/>
+    <rect x="0" y="226" width="400" height="34" fill="#475569"/>
+    <line x1="0" y1="244" x2="400" y2="244" stroke="#fde047" stroke-width="3" stroke-dasharray="24 18"/>
+
+    
+    <g class="walker style-flat">
+      <g transform="translate(0, 214)">
+        <!-- Ground contact shadow (subtle) -->
+        <ellipse class="s-shadow" cx="-2" cy="1" rx="18" ry="3.2"/>
+        <ellipse class="s-shadow" cx="-53" cy="1" rx="14" ry="2.6"/>
+
+        <!-- Cat (walks behind person) -->
+        <g class="cat-bob">
+          <!-- Tail pivoted at rump (-66, -18) -->
+          <g transform="translate(-66, -18)">
+            <g class="cat-tail">
+              <path class="s-cat-line" d="M0,0 C-10,-4 -15,-14 -9,-22 C-6,-26 -3,-25 -4,-22"
+                    fill="none" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+          </g>
+          <!-- Back legs -->
+          <g transform="translate(-61, -11)">
+            <g class="cat-leg-a"><line class="s-cat-line" x1="0" y1="0" x2="0" y2="10.5" stroke-width="3.2" stroke-linecap="round"/></g>
+          </g>
+          <g transform="translate(-56, -11)">
+            <g class="cat-leg-b"><line class="s-cat-line" x1="0" y1="0" x2="0" y2="10.5" stroke-width="3.2" stroke-linecap="round"/></g>
+          </g>
+          <!-- Front legs -->
+          <g transform="translate(-46, -11)">
+            <g class="cat-leg-b"><line class="s-cat-line" x1="0" y1="0" x2="0" y2="10.5" stroke-width="3.2" stroke-linecap="round"/></g>
+          </g>
+          <g transform="translate(-41, -11)">
+            <g class="cat-leg-a"><line class="s-cat-line" x1="0" y1="0" x2="0" y2="10.5" stroke-width="3.2" stroke-linecap="round"/></g>
+          </g>
+          <!-- Body, head, ears, face -->
+          <rect class="s-cat" x="-67" y="-21" width="28" height="12" rx="6"/>
+          <circle class="s-cat" cx="-38" cy="-24" r="7.5"/>
+          <polygon class="s-cat" points="-43.5,-29 -41,-37 -36.5,-30"/>
+          <polygon class="s-cat" points="-37.5,-30 -34,-37 -31.5,-29"/>
+          <circle class="s-eye" cx="-34.8" cy="-24.5" r="1.2"/>
+          <circle class="s-nose" cx="-31.2" cy="-22.2" r="1"/>
+        </g>
+
+        <!-- Person -->
+        <g class="person-bob">
+          <!-- Back arm -->
+          <g transform="translate(0, -60)">
+            <g class="arm-b">
+              <line class="s-sleeve" x1="0" y1="0" x2="0" y2="23" stroke-width="5.2" stroke-linecap="round"/>
+              <circle class="s-skin" cx="0" cy="24" r="2.6"/>
+            </g>
+          </g>
+          <!-- Back leg + shoe -->
+          <g transform="translate(0, -33)">
+            <g class="leg-b">
+              <line class="s-pants" x1="0" y1="0" x2="0" y2="29" stroke-width="6.2" stroke-linecap="round"/>
+              <path class="s-shoe" d="M-3,29 L6,29 C8.5,29 9,33 6,33 L-3,33 Z"/>
+            </g>
+          </g>
+          <!-- Front leg + shoe -->
+          <g transform="translate(0, -33)">
+            <g class="leg-a">
+              <line class="s-pants" x1="0" y1="0" x2="0" y2="29" stroke-width="6.2" stroke-linecap="round"/>
+              <path class="s-shoe" d="M-3,29 L6,29 C8.5,29 9,33 6,33 L-3,33 Z"/>
+            </g>
+          </g>
+          <!-- Backpack -->
+          <rect class="s-pack" x="-15" y="-61" width="9" height="22" rx="4"/>
+          <!-- Torso / hoodie -->
+          <rect class="s-shirt" x="-9.5" y="-66" width="19" height="35" rx="6.5"/>
+          <!-- Scarf tail -->
+          <path class="s-scarf scarf-wave" d="M-6,-64 Q-15,-60 -17,-51" fill="none" stroke-width="3.6" stroke-linecap="round"/>
+          <!-- Front arm -->
+          <g transform="translate(0, -60)">
+            <g class="arm-a">
+              <line class="s-sleeve" x1="0" y1="0" x2="0" y2="23" stroke-width="5.2" stroke-linecap="round"/>
+              <circle class="s-skin" cx="0" cy="24" r="2.6"/>
+            </g>
+          </g>
+          <!-- Head + hair + eye -->
+          <circle class="s-skin" cx="0" cy="-79" r="11"/>
+          <path class="s-hair" d="M-11.2,-80 C-11.5,-92 10.5,-92.5 11.2,-80 C6,-84 -5.5,-84.5 -11.2,-80 Z"/>
+          <path class="s-hair" d="M-11.2,-80 L-11,-74 C-8.5,-75.5 -7,-78 -6.5,-80 Z"/>
+          <circle class="s-eye" cx="4.8" cy="-79.5" r="1.4"/>
+          <!-- Collar / scarf wrap -->
+          <rect class="s-scarf-fill" x="-9" y="-68" width="18" height="5" rx="2.5"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== ZONE 2: RAINY + INK SKETCH ==================== -->
+  <g clip-path="url(#zone2)">
+    <rect x="400" y="0" width="400" height="260" fill="#e6eaef"/>
+    <rect x="400" y="0" width="400" height="260" fill="url(#hatch)"/>
+
+    <!-- Sketchy overcast clouds -->
+    <g filter="url(#sketch)" fill="#cbd5e1" stroke="#334155" stroke-width="2">
+      <path d="M418,54 Q432,32 458,38 Q480,20 510,38 Q534,35 538,54 Z"/>
+      <path d="M666,50 Q684,28 712,36 Q736,20 760,38 Q780,36 784,50 Z"/>
+    </g>
+
+    <!-- Building 2 (hand-drawn filter) -->
+    <g filter="url(#sketch)">
+      <!-- Rooftop vent -->
+      <rect x="652" y="34" width="22" height="16" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+      <!-- Main structure -->
+      <rect x="486" y="54" width="228" height="160" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+      <!-- Shaded side column with hatch -->
+      <rect x="486" y="54" width="18" height="160" fill="url(#hatch)" stroke="#0f172a" stroke-width="1.5"/>
+      <rect x="480" y="44" width="240" height="12" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.2"/>
+      <!-- Signboard -->
+      <rect x="514" y="70" width="174" height="32" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.2"/>
+      <text x="601" y="92" class="sign-text" fill="#0f172a">Project Two</text>
+      <!-- Upper + lower windows -->
+      <rect x="518" y="114" width="38" height="22" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.9"/>
+      <rect x="584" y="114" width="38" height="22" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.9"/>
+      <rect x="650" y="114" width="38" height="22" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.9"/>
+      <rect x="518" y="148" width="38" height="22" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.9"/>
+      <rect x="584" y="148" width="38" height="22" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.9"/>
+      <rect x="650" y="148" width="38" height="22" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.9"/>
+      <!-- Door -->
+      <rect x="581" y="170" width="40" height="44" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>
+      <circle cx="613" cy="193" r="2" fill="#0f172a"/>
+      <!-- Sketchy streetlamp -->
+      <line x1="752" y1="120" x2="752" y2="214" stroke="#0f172a" stroke-width="3"/>
+      <line x1="752" y1="120" x2="740" y2="116" stroke="#0f172a" stroke-width="2.5"/>
+      <circle cx="737" cy="119" r="4.5" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+      <!-- Ground lines -->
+      <line x1="400" y1="214" x2="800" y2="214" stroke="#0f172a" stroke-width="2.4"/>
+      <line x1="400" y1="226" x2="800" y2="226" stroke="#0f172a" stroke-width="1.6"/>
+    </g>
+
+    <!-- Wet pavement & animated puddle ripples -->
+    <rect x="400" y="226" width="400" height="34" fill="#94a3b8" opacity="0.45"/>
+    <line x1="444" y1="214" x2="439" y2="226" stroke="#334155" stroke-width="1" opacity="0.35"/>
+    <line x1="488" y1="214" x2="483" y2="226" stroke="#334155" stroke-width="1" opacity="0.35"/>
+    <line x1="532" y1="214" x2="527" y2="226" stroke="#334155" stroke-width="1" opacity="0.35"/>
+    <line x1="576" y1="214" x2="571" y2="226" stroke="#334155" stroke-width="1" opacity="0.35"/>
+    <line x1="620" y1="214" x2="615" y2="226" stroke="#334155" stroke-width="1" opacity="0.35"/>
+    <line x1="664" y1="214" x2="659" y2="226" stroke="#334155" stroke-width="1" opacity="0.35"/>
+    <line x1="708" y1="214" x2="703" y2="226" stroke="#334155" stroke-width="1" opacity="0.35"/>
+    <line x1="752" y1="214" x2="747" y2="226" stroke="#334155" stroke-width="1" opacity="0.35"/>
+    <line x1="796" y1="214" x2="791" y2="226" stroke="#334155" stroke-width="1" opacity="0.35"/>
+    <line x1="400" y1="244" x2="800" y2="244" stroke="#334155" stroke-width="2" stroke-dasharray="24 18"/>
+    <g transform="translate(560, 234)">
+      <ellipse class="ripple-a" cx="0" cy="0" rx="22" ry="4" fill="none" stroke="#334155" stroke-width="1.2"/>
+    </g>
+    <g transform="translate(668, 236)">
+      <ellipse class="ripple-b" cx="0" cy="0" rx="18" ry="3.5" fill="none" stroke="#334155" stroke-width="1.2"/>
+    </g>
+
+    
+    <g class="walker style-sketch" filter="url(#sketch)">
+      <g transform="translate(0, 214)">
+        <!-- Ground contact shadow (subtle) -->
+        <ellipse class="s-shadow" cx="-2" cy="1" rx="18" ry="3.2"/>
+        <ellipse class="s-shadow" cx="-53" cy="1" rx="14" ry="2.6"/>
+
+        <!-- Cat (walks behind person) -->
+        <g class="cat-bob">
+          <!-- Tail pivoted at rump (-66, -18) -->
+          <g transform="translate(-66, -18)">
+            <g class="cat-tail">
+              <path class="s-cat-line" d="M0,0 C-10,-4 -15,-14 -9,-22 C-6,-26 -3,-25 -4,-22"
+                    fill="none" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+          </g>
+          <!-- Back legs -->
+          <g transform="translate(-61, -11)">
+            <g class="cat-leg-a"><line class="s-cat-line" x1="0" y1="0" x2="0" y2="10.5" stroke-width="3.2" stroke-linecap="round"/></g>
+          </g>
+          <g transform="translate(-56, -11)">
+            <g class="cat-leg-b"><line class="s-cat-line" x1="0" y1="0" x2="0" y2="10.5" stroke-width="3.2" stroke-linecap="round"/></g>
+          </g>
+          <!-- Front legs -->
+          <g transform="translate(-46, -11)">
+            <g class="cat-leg-b"><line class="s-cat-line" x1="0" y1="0" x2="0" y2="10.5" stroke-width="3.2" stroke-linecap="round"/></g>
+          </g>
+          <g transform="translate(-41, -11)">
+            <g class="cat-leg-a"><line class="s-cat-line" x1="0" y1="0" x2="0" y2="10.5" stroke-width="3.2" stroke-linecap="round"/></g>
+          </g>
+          <!-- Body, head, ears, face -->
+          <rect class="s-cat" x="-67" y="-21" width="28" height="12" rx="6"/>
+          <circle class="s-cat" cx="-38" cy="-24" r="7.5"/>
+          <polygon class="s-cat" points="-43.5,-29 -41,-37 -36.5,-30"/>
+          <polygon class="s-cat" points="-37.5,-30 -34,-37 -31.5,-29"/>
+          <circle class="s-eye" cx="-34.8" cy="-24.5" r="1.2"/>
+          <circle class="s-nose" cx="-31.2" cy="-22.2" r="1"/>
+        </g>
+
+        <!-- Person -->
+        <g class="person-bob">
+          <!-- Back arm -->
+          <g transform="translate(0, -60)">
+            <g class="arm-b">
+              <line class="s-sleeve" x1="0" y1="0" x2="0" y2="23" stroke-width="5.2" stroke-linecap="round"/>
+              <circle class="s-skin" cx="0" cy="24" r="2.6"/>
+            </g>
+          </g>
+          <!-- Back leg + shoe -->
+          <g transform="translate(0, -33)">
+            <g class="leg-b">
+              <line class="s-pants" x1="0" y1="0" x2="0" y2="29" stroke-width="6.2" stroke-linecap="round"/>
+              <path class="s-shoe" d="M-3,29 L6,29 C8.5,29 9,33 6,33 L-3,33 Z"/>
+            </g>
+          </g>
+          <!-- Front leg + shoe -->
+          <g transform="translate(0, -33)">
+            <g class="leg-a">
+              <line class="s-pants" x1="0" y1="0" x2="0" y2="29" stroke-width="6.2" stroke-linecap="round"/>
+              <path class="s-shoe" d="M-3,29 L6,29 C8.5,29 9,33 6,33 L-3,33 Z"/>
+            </g>
+          </g>
+          <!-- Backpack -->
+          <rect class="s-pack" x="-15" y="-61" width="9" height="22" rx="4"/>
+          <!-- Torso / hoodie -->
+          <rect class="s-shirt" x="-9.5" y="-66" width="19" height="35" rx="6.5"/>
+          <!-- Scarf tail -->
+          <path class="s-scarf scarf-wave" d="M-6,-64 Q-15,-60 -17,-51" fill="none" stroke-width="3.6" stroke-linecap="round"/>
+          <!-- Front arm -->
+          <g transform="translate(0, -60)">
+            <g class="arm-a">
+              <line class="s-sleeve" x1="0" y1="0" x2="0" y2="23" stroke-width="5.2" stroke-linecap="round"/>
+              <circle class="s-skin" cx="0" cy="24" r="2.6"/>
+            </g>
+          </g>
+          <!-- Head + hair + eye -->
+          <circle class="s-skin" cx="0" cy="-79" r="11"/>
+          <path class="s-hair" d="M-11.2,-80 C-11.5,-92 10.5,-92.5 11.2,-80 C6,-84 -5.5,-84.5 -11.2,-80 Z"/>
+          <path class="s-hair" d="M-11.2,-80 L-11,-74 C-8.5,-75.5 -7,-78 -6.5,-80 Z"/>
+          <circle class="s-eye" cx="4.8" cy="-79.5" r="1.4"/>
+          <!-- Collar / scarf wrap -->
+          <rect class="s-scarf-fill" x="-9" y="-68" width="18" height="5" rx="2.5"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Falling rain -->
+    <line x1="555" y1="-28" x2="550" y2="-14" stroke="#334155" stroke-width="1.4" opacity="0.65" class="rain" style="animation-duration:0.71s;animation-delay:-0.03s;"/>
+    <line x1="438" y1="-28" x2="433" y2="-11" stroke="#334155" stroke-width="1.4" opacity="0.41" class="rain" style="animation-duration:0.78s;animation-delay:-0.71s;"/>
+    <line x1="434" y1="-28" x2="429" y2="-10" stroke="#334155" stroke-width="1.4" opacity="0.54" class="rain" style="animation-duration:0.72s;animation-delay:-0.17s;"/>
+    <line x1="420" y1="-28" x2="415" y2="-7" stroke="#334155" stroke-width="1.4" opacity="0.57" class="rain" style="animation-duration:0.6s;animation-delay:-0.13s;"/>
+    <line x1="421" y1="-28" x2="416" y2="-7" stroke="#334155" stroke-width="1.4" opacity="0.41" class="rain" style="animation-duration:0.78s;animation-delay:-0.04s;"/>
+    <line x1="675" y1="-28" x2="670" y2="-14" stroke="#334155" stroke-width="1.4" opacity="0.37" class="rain" style="animation-duration:0.67s;animation-delay:-0.1s;"/>
+    <line x1="547" y1="-28" x2="542" y2="-8" stroke="#334155" stroke-width="1.4" opacity="0.55" class="rain" style="animation-duration:0.88s;animation-delay:-0.16s;"/>
+    <line x1="717" y1="-28" x2="712" y2="-13" stroke="#334155" stroke-width="1.4" opacity="0.35" class="rain" style="animation-duration:0.7s;animation-delay:-0.38s;"/>
+    <line x1="420" y1="-28" x2="415" y2="-7" stroke="#334155" stroke-width="1.4" opacity="0.49" class="rain" style="animation-duration:0.63s;animation-delay:-0.43s;"/>
+    <line x1="550" y1="-28" x2="545" y2="-9" stroke="#334155" stroke-width="1.4" opacity="0.44" class="rain" style="animation-duration:0.78s;animation-delay:-0.35s;"/>
+    <line x1="796" y1="-28" x2="791" y2="-14" stroke="#334155" stroke-width="1.4" opacity="0.55" class="rain" style="animation-duration:0.83s;animation-delay:-0.2s;"/>
+    <line x1="658" y1="-28" x2="653" y2="-9" stroke="#334155" stroke-width="1.4" opacity="0.44" class="rain" style="animation-duration:0.9s;animation-delay:-0.66s;"/>
+    <line x1="427" y1="-28" x2="422" y2="-15" stroke="#334155" stroke-width="1.4" opacity="0.46" class="rain" style="animation-duration:0.75s;animation-delay:-0.12s;"/>
+    <line x1="640" y1="-28" x2="635" y2="-10" stroke="#334155" stroke-width="1.4" opacity="0.63" class="rain" style="animation-duration:0.57s;animation-delay:-0.38s;"/>
+    <line x1="683" y1="-28" x2="678" y2="-4" stroke="#334155" stroke-width="1.4" opacity="0.6" class="rain" style="animation-duration:0.9s;animation-delay:-0.28s;"/>
+    <line x1="694" y1="-28" x2="689" y2="-9" stroke="#334155" stroke-width="1.4" opacity="0.66" class="rain" style="animation-duration:0.78s;animation-delay:-0.36s;"/>
+    <line x1="528" y1="-28" x2="523" y2="-9" stroke="#334155" stroke-width="1.4" opacity="0.61" class="rain" style="animation-duration:0.83s;animation-delay:-0.05s;"/>
+    <line x1="548" y1="-28" x2="543" y2="-6" stroke="#334155" stroke-width="1.4" opacity="0.5" class="rain" style="animation-duration:0.78s;animation-delay:-0.53s;"/>
+    <line x1="756" y1="-28" x2="751" y2="-10" stroke="#334155" stroke-width="1.4" opacity="0.7" class="rain" style="animation-duration:0.9s;animation-delay:-0.31s;"/>
+    <line x1="571" y1="-28" x2="566" y2="-14" stroke="#334155" stroke-width="1.4" opacity="0.41" class="rain" style="animation-duration:0.79s;animation-delay:-0.39s;"/>
+    <line x1="537" y1="-28" x2="532" y2="-14" stroke="#334155" stroke-width="1.4" opacity="0.69" class="rain" style="animation-duration:0.85s;animation-delay:-0.34s;"/>
+    <line x1="644" y1="-28" x2="639" y2="-15" stroke="#334155" stroke-width="1.4" opacity="0.43" class="rain" style="animation-duration:0.62s;animation-delay:-0.25s;"/>
+    <line x1="460" y1="-28" x2="455" y2="-10" stroke="#334155" stroke-width="1.4" opacity="0.49" class="rain" style="animation-duration:0.9s;animation-delay:-0.25s;"/>
+    <line x1="573" y1="-28" x2="568" y2="-6" stroke="#334155" stroke-width="1.4" opacity="0.38" class="rain" style="animation-duration:0.9s;animation-delay:-0.86s;"/>
+    <line x1="480" y1="-28" x2="475" y2="-14" stroke="#334155" stroke-width="1.4" opacity="0.51" class="rain" style="animation-duration:0.64s;animation-delay:-0.15s;"/>
+    <line x1="691" y1="-28" x2="686" y2="-14" stroke="#334155" stroke-width="1.4" opacity="0.49" class="rain" style="animation-duration:0.66s;animation-delay:-0.0s;"/>
+    <line x1="579" y1="-28" x2="574" y2="-7" stroke="#334155" stroke-width="1.4" opacity="0.6" class="rain" style="animation-duration:0.78s;animation-delay:-0.74s;"/>
+    <line x1="653" y1="-28" x2="648" y2="-7" stroke="#334155" stroke-width="1.4" opacity="0.5" class="rain" style="animation-duration:0.81s;animation-delay:-0.6s;"/>
+    <line x1="835" y1="-28" x2="830" y2="-4" stroke="#334155" stroke-width="1.4" opacity="0.54" class="rain" style="animation-duration:0.93s;animation-delay:-0.63s;"/>
+    <line x1="593" y1="-28" x2="588" y2="-10" stroke="#334155" stroke-width="1.4" opacity="0.48" class="rain" style="animation-duration:0.71s;animation-delay:-0.34s;"/>
+    <line x1="487" y1="-28" x2="482" y2="-15" stroke="#334155" stroke-width="1.4" opacity="0.36" class="rain" style="animation-duration:0.94s;animation-delay:-0.41s;"/>
+    <line x1="697" y1="-28" x2="692" y2="-16" stroke="#334155" stroke-width="1.4" opacity="0.53" class="rain" style="animation-duration:0.59s;animation-delay:-0.33s;"/>
+    <line x1="576" y1="-28" x2="571" y2="-7" stroke="#334155" stroke-width="1.4" opacity="0.57" class="rain" style="animation-duration:0.56s;animation-delay:-0.49s;"/>
+    <line x1="466" y1="-28" x2="461" y2="-6" stroke="#334155" stroke-width="1.4" opacity="0.47" class="rain" style="animation-duration:0.65s;animation-delay:-0.23s;"/>
+    <line x1="452" y1="-28" x2="447" y2="-15" stroke="#334155" stroke-width="1.4" opacity="0.51" class="rain" style="animation-duration:0.89s;animation-delay:-0.88s;"/>
+    <line x1="637" y1="-28" x2="632" y2="-12" stroke="#334155" stroke-width="1.4" opacity="0.46" class="rain" style="animation-duration:0.58s;animation-delay:-0.06s;"/>
+    <line x1="525" y1="-28" x2="520" y2="-9" stroke="#334155" stroke-width="1.4" opacity="0.33" class="rain" style="animation-duration:0.88s;animation-delay:-0.14s;"/>
+    <line x1="660" y1="-28" x2="655" y2="-11" stroke="#334155" stroke-width="1.4" opacity="0.33" class="rain" style="animation-duration:0.61s;animation-delay:-0.33s;"/>
+    <line x1="660" y1="-28" x2="655" y2="-12" stroke="#334155" stroke-width="1.4" opacity="0.6" class="rain" style="animation-duration:0.94s;animation-delay:-0.81s;"/>
+    <line x1="523" y1="-28" x2="518" y2="-8" stroke="#334155" stroke-width="1.4" opacity="0.63" class="rain" style="animation-duration:0.7s;animation-delay:-0.12s;"/>
+    <line x1="662" y1="-28" x2="657" y2="-8" stroke="#334155" stroke-width="1.4" opacity="0.41" class="rain" style="animation-duration:0.86s;animation-delay:-0.28s;"/>
+    <line x1="805" y1="-28" x2="800" y2="-4" stroke="#334155" stroke-width="1.4" opacity="0.64" class="rain" style="animation-duration:0.94s;animation-delay:-0.8s;"/>
+    <line x1="808" y1="-28" x2="803" y2="-10" stroke="#334155" stroke-width="1.4" opacity="0.53" class="rain" style="animation-duration:0.85s;animation-delay:-0.19s;"/>
+    <line x1="572" y1="-28" x2="567" y2="-5" stroke="#334155" stroke-width="1.4" opacity="0.43" class="rain" style="animation-duration:0.56s;animation-delay:-0.02s;"/>
+    <line x1="522" y1="-28" x2="517" y2="-13" stroke="#334155" stroke-width="1.4" opacity="0.5" class="rain" style="animation-duration:0.83s;animation-delay:-0.79s;"/>
+    <line x1="760" y1="-28" x2="755" y2="-11" stroke="#334155" stroke-width="1.4" opacity="0.41" class="rain" style="animation-duration:0.93s;animation-delay:-0.34s;"/>
+    <line x1="506" y1="-28" x2="501" y2="-9" stroke="#334155" stroke-width="1.4" opacity="0.57" class="rain" style="animation-duration:0.63s;animation-delay:-0.13s;"/>
+    <line x1="702" y1="-28" x2="697" y2="-16" stroke="#334155" stroke-width="1.4" opacity="0.64" class="rain" style="animation-duration:0.74s;animation-delay:-0.48s;"/>
+    <line x1="433" y1="-28" x2="428" y2="-6" stroke="#334155" stroke-width="1.4" opacity="0.6" class="rain" style="animation-duration:0.6s;animation-delay:-0.23s;"/>
+    <line x1="492" y1="-28" x2="487" y2="-9" stroke="#334155" stroke-width="1.4" opacity="0.57" class="rain" style="animation-duration:0.91s;animation-delay:-0.39s;"/>
+    <line x1="434" y1="-28" x2="429" y2="-4" stroke="#334155" stroke-width="1.4" opacity="0.51" class="rain" style="animation-duration:0.93s;animation-delay:-0.67s;"/>
+    <line x1="770" y1="-28" x2="765" y2="-15" stroke="#334155" stroke-width="1.4" opacity="0.37" class="rain" style="animation-duration:0.84s;animation-delay:-0.14s;"/>
+  </g>
+
+  <!-- ==================== ZONE 3: SNOWY NIGHT + BLUEPRINT ==================== -->
+  <g clip-path="url(#zone3)">
+    <rect x="800" y="0" width="400" height="260" fill="#081b33"/>
+    <rect x="800" y="0" width="400" height="260" fill="url(#bpGrid)"/>
+
+    <!-- Twinkling stars & crescent moon -->
+    <circle class="twinkle" cx="848" cy="36" r="1.5" fill="#bae6fd"/>
+    <circle class="twinkle" cx="880" cy="68" r="1.2" fill="#e0f2fe" style="animation-delay:0.8s;"/>
+    <circle class="twinkle" cx="1088" cy="30" r="1.6" fill="#bae6fd" style="animation-delay:0.4s;"/>
+    <circle class="twinkle" cx="1174" cy="82" r="1.3" fill="#e0f2fe" style="animation-delay:1.3s;"/>
+    <circle class="twinkle" cx="956" cy="24" r="1.2" fill="#bae6fd" style="animation-delay:1.9s;"/>
+    <path d="M1146,34 A15,15 0 1,0 1152,58 A12,12 0 1,1 1146,34 Z" fill="none" stroke="#e0f2fe" stroke-width="1.6"/>
+
+    <!-- Blueprint streetlamp with soft glow cone -->
+    <polygon points="846,120 822,214 870,214" fill="url(#lampGlow)"/>
+    <line x1="846" y1="120" x2="846" y2="214" stroke="#7dd3fc" stroke-width="2"/>
+    <line x1="846" y1="120" x2="858" y2="117" stroke="#7dd3fc" stroke-width="1.8"/>
+    <circle cx="860" cy="119" r="4" fill="#e0f2fe"/>
+
+    <!-- Building 3: Architectural Blueprint -->
+    <g>
+      <!-- Dimension lines -->
+      <line x1="894" y1="54" x2="1106" y2="54" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="4 3"/>
+      <line x1="894" y1="49" x2="894" y2="59" stroke="#38bdf8" stroke-width="1"/>
+      <line x1="1106" y1="49" x2="1106" y2="59" stroke="#38bdf8" stroke-width="1"/>
+      <text x="1000" y="49" text-anchor="middle" class="bp-label">W = 212 PX</text>
+
+      <line x1="1120" y1="70" x2="1120" y2="214" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="4 3"/>
+      <line x1="1115" y1="70" x2="1125" y2="70" stroke="#38bdf8" stroke-width="1"/>
+      <line x1="1115" y1="214" x2="1125" y2="214" stroke="#38bdf8" stroke-width="1"/>
+      <text x="1128" y="145" class="bp-label">H=144</text>
+
+      <!-- Main wireframe structure -->
+      <rect x="894" y="70" width="212" height="144" fill="#0d2647" fill-opacity="0.72" stroke="#38bdf8" stroke-width="2"/>
+      <!-- Signboard frame -->
+      <rect x="914" y="86" width="172" height="32" fill="#081b33" stroke="#7dd3fc" stroke-width="1.8"/>
+      <text x="1000" y="108" class="sign-text" fill="#e0f2fe" style="letter-spacing:1.1px;">Project Three</text>
+      <!-- Wireframe windows -->
+      <rect x="918" y="130" width="36" height="26" fill="#082f49" fill-opacity="0.55" stroke="#7dd3fc" stroke-width="1.5"/>
+      <rect x="982" y="130" width="36" height="26" fill="#082f49" fill-opacity="0.55" stroke="#7dd3fc" stroke-width="1.5"/>
+      <rect x="1046" y="130" width="36" height="26" fill="#082f49" fill-opacity="0.55" stroke="#7dd3fc" stroke-width="1.5"/>
+      <!-- Double door -->
+      <rect x="980" y="168" width="40" height="46" fill="none" stroke="#7dd3fc" stroke-width="1.8"/>
+      <line x1="1000" y1="168" x2="1000" y2="214" stroke="#38bdf8" stroke-width="1.1"/>
+      <!-- Blueprint corner tick marks -->
+      <line x1="888" y1="70" x2="900" y2="70" stroke="#e0f2fe" stroke-width="1"/>
+      <line x1="1100" y1="70" x2="1112" y2="70" stroke="#e0f2fe" stroke-width="1"/>
+    </g>
+
+    <!-- Blueprint ground -->
+    <line x1="800" y1="214" x2="1200" y2="214" stroke="#7dd3fc" stroke-width="2"/>
+    <line x1="800" y1="226" x2="1200" y2="226" stroke="#38bdf8" stroke-width="1.2"/>
+    <line x1="840" y1="214" x2="835" y2="226" stroke="#38bdf8" stroke-width="1" opacity="0.3"/>
+    <line x1="880" y1="214" x2="875" y2="226" stroke="#38bdf8" stroke-width="1" opacity="0.3"/>
+    <line x1="920" y1="214" x2="915" y2="226" stroke="#38bdf8" stroke-width="1" opacity="0.3"/>
+    <line x1="960" y1="214" x2="955" y2="226" stroke="#38bdf8" stroke-width="1" opacity="0.3"/>
+    <line x1="1000" y1="214" x2="995" y2="226" stroke="#38bdf8" stroke-width="1" opacity="0.3"/>
+    <line x1="1040" y1="214" x2="1035" y2="226" stroke="#38bdf8" stroke-width="1" opacity="0.3"/>
+    <line x1="1080" y1="214" x2="1075" y2="226" stroke="#38bdf8" stroke-width="1" opacity="0.3"/>
+    <line x1="1120" y1="214" x2="1115" y2="226" stroke="#38bdf8" stroke-width="1" opacity="0.3"/>
+    <line x1="1160" y1="214" x2="1155" y2="226" stroke="#38bdf8" stroke-width="1" opacity="0.3"/>
+    <line x1="800" y1="244" x2="1200" y2="244" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="24 18"/>
+
+    
+    <g class="walker style-bp">
+      <g transform="translate(0, 214)">
+        <!-- Ground contact shadow (subtle) -->
+        <ellipse class="s-shadow" cx="-2" cy="1" rx="18" ry="3.2"/>
+        <ellipse class="s-shadow" cx="-53" cy="1" rx="14" ry="2.6"/>
+
+        <!-- Cat (walks behind person) -->
+        <g class="cat-bob">
+          <!-- Tail pivoted at rump (-66, -18) -->
+          <g transform="translate(-66, -18)">
+            <g class="cat-tail">
+              <path class="s-cat-line" d="M0,0 C-10,-4 -15,-14 -9,-22 C-6,-26 -3,-25 -4,-22"
+                    fill="none" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+          </g>
+          <!-- Back legs -->
+          <g transform="translate(-61, -11)">
+            <g class="cat-leg-a"><line class="s-cat-line" x1="0" y1="0" x2="0" y2="10.5" stroke-width="3.2" stroke-linecap="round"/></g>
+          </g>
+          <g transform="translate(-56, -11)">
+            <g class="cat-leg-b"><line class="s-cat-line" x1="0" y1="0" x2="0" y2="10.5" stroke-width="3.2" stroke-linecap="round"/></g>
+          </g>
+          <!-- Front legs -->
+          <g transform="translate(-46, -11)">
+            <g class="cat-leg-b"><line class="s-cat-line" x1="0" y1="0" x2="0" y2="10.5" stroke-width="3.2" stroke-linecap="round"/></g>
+          </g>
+          <g transform="translate(-41, -11)">
+            <g class="cat-leg-a"><line class="s-cat-line" x1="0" y1="0" x2="0" y2="10.5" stroke-width="3.2" stroke-linecap="round"/></g>
+          </g>
+          <!-- Body, head, ears, face -->
+          <rect class="s-cat" x="-67" y="-21" width="28" height="12" rx="6"/>
+          <circle class="s-cat" cx="-38" cy="-24" r="7.5"/>
+          <polygon class="s-cat" points="-43.5,-29 -41,-37 -36.5,-30"/>
+          <polygon class="s-cat" points="-37.5,-30 -34,-37 -31.5,-29"/>
+          <circle class="s-eye" cx="-34.8" cy="-24.5" r="1.2"/>
+          <circle class="s-nose" cx="-31.2" cy="-22.2" r="1"/>
+        </g>
+
+        <!-- Person -->
+        <g class="person-bob">
+          <!-- Back arm -->
+          <g transform="translate(0, -60)">
+            <g class="arm-b">
+              <line class="s-sleeve" x1="0" y1="0" x2="0" y2="23" stroke-width="5.2" stroke-linecap="round"/>
+              <circle class="s-skin" cx="0" cy="24" r="2.6"/>
+            </g>
+          </g>
+          <!-- Back leg + shoe -->
+          <g transform="translate(0, -33)">
+            <g class="leg-b">
+              <line class="s-pants" x1="0" y1="0" x2="0" y2="29" stroke-width="6.2" stroke-linecap="round"/>
+              <path class="s-shoe" d="M-3,29 L6,29 C8.5,29 9,33 6,33 L-3,33 Z"/>
+            </g>
+          </g>
+          <!-- Front leg + shoe -->
+          <g transform="translate(0, -33)">
+            <g class="leg-a">
+              <line class="s-pants" x1="0" y1="0" x2="0" y2="29" stroke-width="6.2" stroke-linecap="round"/>
+              <path class="s-shoe" d="M-3,29 L6,29 C8.5,29 9,33 6,33 L-3,33 Z"/>
+            </g>
+          </g>
+          <!-- Backpack -->
+          <rect class="s-pack" x="-15" y="-61" width="9" height="22" rx="4"/>
+          <!-- Torso / hoodie -->
+          <rect class="s-shirt" x="-9.5" y="-66" width="19" height="35" rx="6.5"/>
+          <!-- Scarf tail -->
+          <path class="s-scarf scarf-wave" d="M-6,-64 Q-15,-60 -17,-51" fill="none" stroke-width="3.6" stroke-linecap="round"/>
+          <!-- Front arm -->
+          <g transform="translate(0, -60)">
+            <g class="arm-a">
+              <line class="s-sleeve" x1="0" y1="0" x2="0" y2="23" stroke-width="5.2" stroke-linecap="round"/>
+              <circle class="s-skin" cx="0" cy="24" r="2.6"/>
+            </g>
+          </g>
+          <!-- Head + hair + eye -->
+          <circle class="s-skin" cx="0" cy="-79" r="11"/>
+          <path class="s-hair" d="M-11.2,-80 C-11.5,-92 10.5,-92.5 11.2,-80 C6,-84 -5.5,-84.5 -11.2,-80 Z"/>
+          <path class="s-hair" d="M-11.2,-80 L-11,-74 C-8.5,-75.5 -7,-78 -6.5,-80 Z"/>
+          <circle class="s-eye" cx="4.8" cy="-79.5" r="1.4"/>
+          <!-- Collar / scarf wrap -->
+          <rect class="s-scarf-fill" x="-9" y="-68" width="18" height="5" rx="2.5"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Falling snow -->
+    <circle cx="1146" cy="-10" r="1.4" fill="#e2e8f0" opacity="0.54" class="snow" style="animation-duration:6.07s;animation-delay:-0.73s;"/>
+    <circle cx="977" cy="-10" r="3.1" fill="#e2e8f0" opacity="0.57" class="snow" style="animation-duration:4.13s;animation-delay:-0.61s;"/>
+    <circle cx="933" cy="-10" r="2.0" fill="#e2e8f0" opacity="0.81" class="snow" style="animation-duration:6.3s;animation-delay:-5.26s;"/>
+    <circle cx="959" cy="-10" r="1.3" fill="#e2e8f0" opacity="0.88" class="snow" style="animation-duration:5.18s;animation-delay:-4.55s;"/>
+    <circle cx="858" cy="-10" r="2.3" fill="#e2e8f0" opacity="0.83" class="snow" style="animation-duration:4.44s;animation-delay:-3.26s;"/>
+    <circle cx="1012" cy="-10" r="1.3" fill="#e2e8f0" opacity="0.85" class="snow" style="animation-duration:5.05s;animation-delay:-2.14s;"/>
+    <circle cx="1025" cy="-10" r="2.5" fill="#e2e8f0" opacity="0.84" class="snow" style="animation-duration:4.16s;animation-delay:-3.81s;"/>
+    <circle cx="1126" cy="-10" r="3.0" fill="#e2e8f0" opacity="0.79" class="snow" style="animation-duration:3.95s;animation-delay:-2.15s;"/>
+    <circle cx="906" cy="-10" r="2.0" fill="#e2e8f0" opacity="0.5" class="snow" style="animation-duration:3.64s;animation-delay:-2.28s;"/>
+    <circle cx="1161" cy="-10" r="2.1" fill="#e2e8f0" opacity="0.73" class="snow" style="animation-duration:6.26s;animation-delay:-5.67s;"/>
+    <circle cx="1066" cy="-10" r="2.2" fill="#e2e8f0" opacity="0.87" class="snow" style="animation-duration:4.8s;animation-delay:-1.77s;"/>
+    <circle cx="893" cy="-10" r="2.9" fill="#e2e8f0" opacity="0.63" class="snow" style="animation-duration:3.98s;animation-delay:-0.1s;"/>
+    <circle cx="858" cy="-10" r="2.5" fill="#e2e8f0" opacity="0.67" class="snow" style="animation-duration:5.29s;animation-delay:-4.95s;"/>
+    <circle cx="1030" cy="-10" r="2.0" fill="#e2e8f0" opacity="0.59" class="snow" style="animation-duration:5.55s;animation-delay:-2.56s;"/>
+    <circle cx="1146" cy="-10" r="2.7" fill="#e2e8f0" opacity="0.9" class="snow" style="animation-duration:3.45s;animation-delay:-1.07s;"/>
+    <circle cx="1015" cy="-10" r="1.5" fill="#e2e8f0" opacity="0.76" class="snow" style="animation-duration:3.41s;animation-delay:-1.72s;"/>
+    <circle cx="808" cy="-10" r="1.6" fill="#e2e8f0" opacity="0.51" class="snow" style="animation-duration:5.28s;animation-delay:-0.4s;"/>
+    <circle cx="1020" cy="-10" r="1.8" fill="#e2e8f0" opacity="0.74" class="snow" style="animation-duration:4.69s;animation-delay:-0.53s;"/>
+    <circle cx="1150" cy="-10" r="2.8" fill="#e2e8f0" opacity="0.52" class="snow" style="animation-duration:4.57s;animation-delay:-4.32s;"/>
+    <circle cx="996" cy="-10" r="2.4" fill="#e2e8f0" opacity="0.47" class="snow" style="animation-duration:4.13s;animation-delay:-2.63s;"/>
+    <circle cx="1079" cy="-10" r="2.4" fill="#e2e8f0" opacity="0.69" class="snow" style="animation-duration:6.27s;animation-delay:-1.32s;"/>
+    <circle cx="831" cy="-10" r="1.3" fill="#e2e8f0" opacity="0.48" class="snow" style="animation-duration:4.1s;animation-delay:-3.51s;"/>
+    <circle cx="950" cy="-10" r="2.2" fill="#e2e8f0" opacity="0.6" class="snow" style="animation-duration:5.61s;animation-delay:-0.76s;"/>
+    <circle cx="1062" cy="-10" r="2.7" fill="#e2e8f0" opacity="0.8" class="snow" style="animation-duration:5.0s;animation-delay:-3.58s;"/>
+    <circle cx="956" cy="-10" r="2.5" fill="#e2e8f0" opacity="0.69" class="snow" style="animation-duration:5.38s;animation-delay:-1.54s;"/>
+    <circle cx="1019" cy="-10" r="2.8" fill="#e2e8f0" opacity="0.56" class="snow" style="animation-duration:6.19s;animation-delay:-5.4s;"/>
+    <circle cx="820" cy="-10" r="2.1" fill="#e2e8f0" opacity="0.86" class="snow" style="animation-duration:6.18s;animation-delay:-3.17s;"/>
+    <circle cx="933" cy="-10" r="2.6" fill="#e2e8f0" opacity="0.6" class="snow" style="animation-duration:5.43s;animation-delay:-3.73s;"/>
+    <circle cx="895" cy="-10" r="2.1" fill="#e2e8f0" opacity="0.49" class="snow" style="animation-duration:5.89s;animation-delay:-5.72s;"/>
+    <circle cx="1141" cy="-10" r="2.5" fill="#e2e8f0" opacity="0.86" class="snow" style="animation-duration:4.64s;animation-delay:-2.86s;"/>
+    <circle cx="847" cy="-10" r="1.9" fill="#e2e8f0" opacity="0.62" class="snow" style="animation-duration:4.37s;animation-delay:-2.59s;"/>
+    <circle cx="951" cy="-10" r="1.8" fill="#e2e8f0" opacity="0.46" class="snow" style="animation-duration:3.48s;animation-delay:-0.79s;"/>
+    <circle cx="887" cy="-10" r="1.6" fill="#e2e8f0" opacity="0.78" class="snow" style="animation-duration:5.32s;animation-delay:-2.95s;"/>
+    <circle cx="1063" cy="-10" r="1.5" fill="#e2e8f0" opacity="0.79" class="snow" style="animation-duration:3.32s;animation-delay:-1.45s;"/>
+    <circle cx="871" cy="-10" r="2.4" fill="#e2e8f0" opacity="0.84" class="snow" style="animation-duration:3.98s;animation-delay:-2.91s;"/>
+    <circle cx="941" cy="-10" r="1.6" fill="#e2e8f0" opacity="0.85" class="snow" style="animation-duration:4.0s;animation-delay:-0.49s;"/>
+    <circle cx="865" cy="-10" r="1.4" fill="#e2e8f0" opacity="0.72" class="snow" style="animation-duration:4.64s;animation-delay:-2.54s;"/>
+    <circle cx="981" cy="-10" r="2.6" fill="#e2e8f0" opacity="0.51" class="snow" style="animation-duration:3.53s;animation-delay:-0.85s;"/>
+    <circle cx="1035" cy="-10" r="3.0" fill="#e2e8f0" opacity="0.59" class="snow" style="animation-duration:3.91s;animation-delay:-1.75s;"/>
+    <circle cx="1098" cy="-10" r="2.8" fill="#e2e8f0" opacity="0.74" class="snow" style="animation-duration:4.6s;animation-delay:-4.46s;"/>
+    <circle cx="1052" cy="-10" r="1.5" fill="#e2e8f0" opacity="0.89" class="snow" style="animation-duration:4.87s;animation-delay:-2.38s;"/>
+    <circle cx="1031" cy="-10" r="1.4" fill="#e2e8f0" opacity="0.76" class="snow" style="animation-duration:4.56s;animation-delay:-2.63s;"/>
+    <circle cx="1085" cy="-10" r="1.7" fill="#e2e8f0" opacity="0.51" class="snow" style="animation-duration:5.72s;animation-delay:-2.39s;"/>
+    <circle cx="1073" cy="-10" r="1.7" fill="#e2e8f0" opacity="0.67" class="snow" style="animation-duration:4.66s;animation-delay:-3.33s;"/>
+  </g>
+
+  <!-- Subtle vertical seam dividers marking each style shift -->
+  <line x1="400" y1="0" x2="400" y2="260" stroke="#0f172a" stroke-width="1.2" opacity="0.28"/>
+  <line x1="800" y1="0" x2="800" y2="260" stroke="#38bdf8" stroke-width="1.2" opacity="0.45"/>
+</svg>
